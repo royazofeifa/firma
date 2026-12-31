@@ -1,323 +1,112 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Firma profesional - Ing. Roy Azofeifa</title>
-    <style>
-        /* Estilos generales para la vista previa en navegador */
-        body {
-            margin: 0;
-            padding: 20px;
-            background-color: #e9eef3;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        /* Contenedor de vista previa (simula el panel de Gmail) */
-        .preview-container {
-            background-color: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            max-width: 680px;
-            width: 100%;
-            transition: all 0.2s ease;
-        }
-        .preview-label {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-            color: #5b6e8c;
-            margin-bottom: 15px;
-            border-left: 3px solid #2c7da0;
-            padding-left: 12px;
-        }
-        hr {
-            margin: 20px 0;
-            border: 0;
-            height: 1px;
-            background: linear-gradient(90deg, #dce3ec, transparent);
-        }
-        /* instrucciones */
-        .instructions {
-            background: #f8fafd;
-            border-radius: 16px;
-            padding: 18px 22px;
-            margin-top: 25px;
-            font-size: 13px;
-            color: #1f2a44;
-            border: 1px solid #e2e8f2;
-            font-family: monospace;
-        }
-        .instructions code {
-            background: #eef2f7;
-            padding: 2px 6px;
-            border-radius: 8px;
-            color: #0b4f6c;
-        }
-        .btn-copy {
-            background: #2c7da0;
-            border: none;
-            color: white;
-            font-weight: 600;
-            padding: 8px 20px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: background 0.2s;
-            margin-top: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: none;
-        }
-        .btn-copy:hover {
-            background: #1f5e7a;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11263a">
+  <title>Firma de correo | Ing. Roy Azofeifa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(16px, 5vw, 56px);
+      display: grid;
+      place-items: center;
+      font-family: system-ui, "Segoe UI", sans-serif;
+      color: #11263a;
+      background: radial-gradient(ellipse at top left, #dceeea, transparent 55%), #edf2f6;
+    }
+    main {
+      width: min(100%, 620px);
+      padding: clamp(16px, 5vw, 40px);
+      background: #fff;
+      border: 1px solid #d8e3e8;
+      border-radius: 22px;
+      box-shadow: 0 18px 65px #19374c15;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 34px); letter-spacing: -.04em; }
+    .preview { margin: 22px 0; padding: clamp(10px, 4vw, 22px); border: 1px solid #dce7e7; border-radius: 14px; background: #f7faf9; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    button { border: 0; border-radius: 9px; padding: 12px 18px; min-height: 44px; background: #115c56; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { background: #0d4944; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #257f75; outline-offset: 3px; }
+    .help, #status { color: #435b69; font-size: 14px; line-height: 1.55; }
+    .help { margin: 12px 0 0; }
+    @media (max-width: 365px) { body { padding: 12px; } }
+  </style>
 </head>
 <body>
-<div class="preview-container">
-    <div class="preview-label">📧 FIRMA PROFESIONAL · LISTA PARA GMAIL</div>
-
-    <!-- AQUÍ COMIENZA LA FIRMA (diseño con tabla, compatible 100% con Gmail) -->
-    <!-- ========== CÓDIGO DE LA FIRMA ========== -->
-    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width: 600px; background-color: #ffffff; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; border-collapse: collapse;">
+  <main>
+    <h1>Firma de correo</h1>
+    <div class="preview">
+      <table id="signature" role="presentation" cellpadding="0" cellspacing="0" border="0"
+        style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
         <tr>
-            <!-- Columna de la foto -->
-            <td valign="top" width="110" style="padding: 0 18px 0 0; vertical-align: middle;">
-                <img src="roy.jpeg" alt="Roy Azofeifa" width="100" height="100" style="display: block; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #eef2f9; box-shadow: 0 4px 10px rgba(0,0,0,0.03);" />
-            </td>
-            <!-- Columna de la información principal -->
-            <td valign="middle" style="padding: 5px 0;">
-                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
-                    <!-- nombre + titulo -->
-                    <tr>
-                        <td style="padding: 0 0 4px 0; font-size: 0;">
-                            <span style="font-size: 20px; font-weight: 700; color: #1e4663; letter-spacing: -0.2px; text-decoration: none;">Ing. Roy Azofeifa</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 0 0 10px 0;">
-                            <span style="font-size: 15px; font-weight: 500; color: #2c7da0; border-left: 3px solid #2c7da0; padding-left: 8px;">Docente de Robótica e Informática</span>
-                        </td>
-                    </tr>
-                    <!-- info de contacto: ubicación, correo, teléfono -->
-                    <tr>
-                        <td style="padding: 0 0 5px 0;">
-                            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                                <tr>
-                                    <td style="padding: 0 16px 0 0; vertical-align: top;">
-                                        <span style="font-size: 13px; color: #4a627a;">📍</span>
-                                    </td>
-                                    <td style="padding: 0 0 0 0;">
-                                        <span style="font-size: 13px; color: #2c3e4e; font-weight: 500;">Quepos, Costa Rica</span>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 0 0 5px 0;">
-                            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                                <tr>
-                                    <td style="padding: 0 16px 0 0; vertical-align: top;">
-                                        <span style="font-size: 13px; color: #4a627a;">✉️</span>
-                                    </td>
-                                    <td style="padding: 0 0 0 0;">
-                                        <a href="mailto:royazofeifa@gmail.com" style="font-size: 13px; color: #2c7da0; text-decoration: none; border-bottom: 1px dotted #bdd4e5;">royazofeifa@gmail.com</a>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 0 0 12px 0;">
-                            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                                <tr>
-                                    <td style="padding: 0 16px 0 0; vertical-align: top;">
-                                        <span style="font-size: 13px; color: #4a627a;">📱</span>
-                                    </td>
-                                    <td style="padding: 0 0 0 0;">
-                                        <a href="https://wa.me/50688335665" style="font-size: 13px; color: #2c7da0; text-decoration: none; border-bottom: 1px dotted #bdd4e5;">(+506) 8833-5665</a>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                    <!-- Enlaces profesionales (CV, Cover Letter, LinkedIn) -->
-                    <tr>
-                        <td style="padding: 8px 0 0 0;">
-                            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; background: #f9fbfe; border-radius: 12px; width: 100%;">
-                                <tr>
-                                    <td style="padding: 8px 12px 6px 12px;">
-                                        <div style="margin-bottom: 5px;">
-                                            <a href="https://royazofeifa.github.io/HojaDeVida/" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 8px 6px 0;">📄 CV en línea</a>
-                                            <a href="https://royazofeifa.github.io/Cover-Letter/" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 8px 6px 0;">✍️ Cover Letter</a>
-                                            <a href="https://linkedin.com/in/royalexanderazofeifamunoz" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 0 6px 0;">🔗 LinkedIn</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                </table>
-            </td>
+          <td valign="top" style="padding:1px 12px 0 0;">
+            <img src="https://royazofeifa.github.io/firma/roy.jpeg" alt="Roy Azofeifa" width="64" height="64"
+              style="display:block;width:64px;height:64px;border-radius:12px;border:0;">
+          </td>
+          <td valign="top" style="border-left:3px solid #258378;padding:0 0 0 12px;">
+            <p style="margin:0 0 4px;color:#11263a;font-size:19px;line-height:23px;font-weight:bold;">Ing. Roy Azofeifa</p>
+            <p style="margin:0 0 3px;color:#115c56;font-size:13px;line-height:18px;font-weight:bold;">Licenciado en Ingeniería en Sistemas</p>
+            <p style="margin:0 0 9px;color:#435b69;font-size:12px;line-height:17px;">Infraestructura TI y redes · Docencia en UISIL</p>
+            <p style="margin:0 0 3px;font-size:12px;line-height:17px;">
+              <a href="mailto:royazofeifa@gmail.com" style="color:#173e54;text-decoration:underline;">royazofeifa@gmail.com</a>
+            </p>
+            <p style="margin:0 0 6px;font-size:12px;line-height:17px;">
+              <a href="https://wa.me/50683335665" style="color:#173e54;text-decoration:underline;">+506 8333 5665</a>
+              <span style="color:#435b69;"> · Quepos, Costa Rica</span>
+            </p>
+            <p style="margin:0;font-size:12px;line-height:18px;font-weight:bold;">
+              <a href="https://royazofeifa.github.io/HojaDeVida/" style="color:#115c56;text-decoration:underline;">CV en línea</a>
+              <span style="color:#435b69;"> · </span>
+              <a href="https://www.linkedin.com/in/royalexanderazofeifamunoz/" style="color:#115c56;text-decoration:underline;">LinkedIn</a>
+              <span style="color:#435b69;"> · </span>
+              <a href="https://royazofeifa.github.io/Cover-Letter/" style="color:#115c56;text-decoration:underline;">Carta de presentación</a>
+            </p>
+          </td>
         </tr>
-        <!-- Línea divisoria sutil + mensaje opcional -->
-        <tr>
-            <td colspan="2" style="padding-top: 18px;">
-                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                    <tr>
-                        <td style="border-top: 1px solid #e6edf4; padding-top: 12px;">
-                            <span style="font-size: 11px; color: #8ba0bc;">⚙️ Robótica educativa · Innovación · Tecnología</span>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
-    <!-- ========== FIN DE LA FIRMA ========== -->
-
-    <hr />
-
-    <div class="instructions">
-        ⚡ <strong>Cómo instalar esta firma en Gmail (paso a paso):</strong><br/><br/>
-        1️⃣ Guarda tu foto con el nombre <code>roy.jpeg</code> (cuadrada, idealmente 200x200px).<br/>
-        2️⃣ Sube la imagen a algún servicio público o aloja en Drive/Imágenes de Google. Pero <strong>lo más fiable:</strong> súbela a tu propio alojamiento o usa un enlace directo. Si usas Google Drive, genera enlace directo.<br/>
-        3️⃣ En Gmail: ve a Configuración → Ver todas las configuraciones → pestaña "General" → "Firma".<br/>
-        4️⃣ Copia el código HTML que está arriba (desde la etiqueta <code>&lt;table ...&gt;</code> hasta el final de la firma).<br/>
-        5️⃣ Pégalo en el editor de firmas de Gmail (modo "Insertar enlace"/edición HTML). Si no ves opción HTML, usa la extensión "Gmail Signature" o pega directamente con el editor avanzado.<br/>
-        💡 <strong>Consejo profesional:</strong> Usa una imagen alojada en Imgur, o en tu propio GitHub Pages (roy.jpeg). Ejemplo URL: <code>https://royazofeifa.github.io/roy.jpeg</code> y actualiza el <code>src="roy.jpeg"</code> por esa URL.<br/><br/>
-        🔧 <strong>Si quieres cambiar la foto más fácil:</strong> simplemente reemplaza el atributo <code>src="roy.jpeg"</code> con la URL donde tengas alojada la imagen.
+      </table>
     </div>
-    
-    <button class="btn-copy" id="copySignatureBtn">📋 Copiar firma completa (HTML)</button>
-    <span id="copyFeedback" style="margin-left: 15px; font-size: 12px; color: #2e7d64;"></span>
-</div>
+    <div class="actions">
+      <button type="button" id="copy">Copiar firma</button>
+      <span id="status" role="status"></span>
+    </div>
+    <p class="help">En Gmail, pegala en <strong>Configuración → Ver todos los ajustes → General → Firma</strong> y guardá los cambios.</p>
+  </main>
+  <script>
+    const signature = document.getElementById('signature');
+    const status = document.getElementById('status');
 
-<script>
-    (function() {
-        // Extraemos únicamente el código de la firma (desde la línea de inicio hasta el final de la tabla)
-        // Para asegurar copiar solo la parte de la firma sin los contenedores de preview.
-        const signatureHTML = `<!-- FIRMA PROFESIONAL ING. ROY AZOFEIFA -->
-<table cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width: 600px; background-color: #ffffff; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; border-collapse: collapse;">
-    <tr>
-        <td valign="top" width="110" style="padding: 0 18px 0 0; vertical-align: middle;">
-            <img src="roy.jpg" alt="Roy Azofeifa" width="100" height="100" style="display: block; width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid #eef2f9; box-shadow: 0 4px 10px rgba(0,0,0,0.03);" />
-        </td>
-        <td valign="middle" style="padding: 5px 0;">
-            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
-                <tr>
-                    <td style="padding: 0 0 4px 0; font-size: 0;">
-                        <span style="font-size: 20px; font-weight: 700; color: #1e4663; letter-spacing: -0.2px; text-decoration: none;">Ing. Roy Azofeifa</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 0 0 10px 0;">
-                        <span style="font-size: 15px; font-weight: 500; color: #2c7da0; border-left: 3px solid #2c7da0; padding-left: 8px;">Docente de Robótica e Informática</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 0 0 5px 0;">
-                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                            <tr>
-                                <td style="padding: 0 16px 0 0; vertical-align: top;"><span style="font-size: 13px; color: #4a627a;">📍</span></td>
-                                <td style="padding: 0 0 0 0;"><span style="font-size: 13px; color: #2c3e4e; font-weight: 500;">Quepos, Costa Rica</span></td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 0 0 5px 0;">
-                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                            <tr>
-                                <td style="padding: 0 16px 0 0; vertical-align: top;"><span style="font-size: 13px; color: #4a627a;">✉️</span></td>
-                                <td style="padding: 0 0 0 0;"><a href="mailto:royazofeifa@gmail.com" style="font-size: 13px; color: #2c7da0; text-decoration: none; border-bottom: 1px dotted #bdd4e5;">royazofeifa@gmail.com</a></td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 0 0 12px 0;">
-                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                            <tr>
-                                <td style="padding: 0 16px 0 0; vertical-align: top;"><span style="font-size: 13px; color: #4a627a;">📱</span></td>
-                                <td style="padding: 0 0 0 0;"><a href="https://wa.me/50688335665" style="font-size: 13px; color: #2c7da0; text-decoration: none; border-bottom: 1px dotted #bdd4e5;">(+506) 8833-5665</a></td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px 0 0 0;">
-                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; background: #f9fbfe; border-radius: 12px; width: 100%;">
-                            <tr>
-                                <td style="padding: 8px 12px 6px 12px;">
-                                    <div style="margin-bottom: 5px;">
-                                        <a href="https://royazofeifa.github.io/HojaDeVida/" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 8px 6px 0;">📄 CV en línea</a>
-                                        <a href="https://royazofeifa.github.io/Cover-Letter/" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 8px 6px 0;">✍️ Cover Letter</a>
-                                        <a href="https://linkedin.com/in/royalexanderazofeifamunoz" style="font-size: 13px; font-weight: 600; color: #1e4663; text-decoration: none; background-color: #edf2f9; padding: 4px 12px; border-radius: 30px; display: inline-block; margin: 0 0 6px 0;">🔗 LinkedIn</a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-    <tr>
-        <td colspan="2" style="padding-top: 18px;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                <tr>
-                    <td style="border-top: 1px solid #e6edf4; padding-top: 12px;">
-                        <span style="font-size: 11px; color: #8ba0bc;">⚙️ Robótica educativa · Innovación · Tecnología</span>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>`;
-        
-        const copyBtn = document.getElementById('copySignatureBtn');
-        const feedbackSpan = document.getElementById('copyFeedback');
-        
-        copyBtn.addEventListener('click', async () => {
-            try {
-                // Creamos un elemento textarea temporal para copiar texto enriquecido (HTML)
-                // El método más compatible en navegadores para copiar HTML como texto enriquecido:
-                const blob = new Blob([signatureHTML], { type: 'text/html' });
-                const clipboardItem = new ClipboardItem({
-                    [blob.type]: blob,
-                    'text/plain': new Blob([signatureHTML.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').substring(0, 200) + '... (firma HTML)'], { type: 'text/plain' })
-                });
-                await navigator.clipboard.write([clipboardItem]);
-                feedbackSpan.innerText = '✅ ¡Firma copiada! Pégala en Gmail (configuración → firma).';
-                feedbackSpan.style.color = '#1f8a4c';
-                setTimeout(() => {
-                    feedbackSpan.innerText = '';
-                }, 3500);
-            } catch (err) {
-                // fallback: copiar texto plano como último recurso
-                const textarea = document.createElement('textarea');
-                textarea.value = signatureHTML;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                feedbackSpan.innerText = '📋 Copiado (fallback). La firma HTML está lista para pegar en Gmail.';
-                feedbackSpan.style.color = '#e68a2e';
-                setTimeout(() => {
-                    feedbackSpan.innerText = '';
-                }, 3500);
-            }
+    function selectSignature() {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNode(signature);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return selection;
+    }
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        const item = new ClipboardItem({
+          'text/html': new Blob([signature.outerHTML], { type: 'text/html' }),
+          'text/plain': new Blob([signature.innerText], { type: 'text/plain' })
         });
-    })();
-</script>
-<!-- Nota para la foto: el atributo src apunta a "roy.jpg". Reemplazar por URL pública antes de pegar en Gmail -->
+        await navigator.clipboard.write([item]);
+      } catch {
+        const selection = selectSignature();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch { /* Keep the selection for manual copying. */ }
+        if (!copied) {
+          status.textContent = 'Firma seleccionada. Copiala con Ctrl+C o ⌘+C.';
+          return;
+        }
+        selection.removeAllRanges();
+      }
+      status.textContent = 'Firma copiada. Ya podés pegarla en Gmail.';
+    });
+  </script>
 </body>
 </html>
